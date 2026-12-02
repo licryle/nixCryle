@@ -7,6 +7,7 @@
       self.nixosModules.podman
       self.nixosModules.coreConfig
       self.nixosModules.devTools
+      self.nixosModules.voiceTranscription
       self.nixosModules.userLicryle
       inputs.home-manager.nixosModules.home-manager
     ];
