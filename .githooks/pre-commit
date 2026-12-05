@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Pre-commit hook: evaluate the flake before allowing a commit.
+# Pre-commit hook: evaluate the flake and check formatting before allowing a commit.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
 echo "==> Evaluating flake (nix flake check --impure)..."
-if nix flake check --impure --no-write-lock-file; then
-  echo "==> Flake evaluation passed."
-  exit 0
-else
+if ! nix flake check --impure --no-write-lock-file; then
   echo "==> Flake evaluation FAILED. Commit aborted." >&2
   exit 1
 fi
+echo "==> Flake evaluation passed."
+
+echo "==> Checking formatting (nix fmt -- --check)..."
+if ! nix fmt -- --check $(git ls-files '*.nix'); then
+  echo "==> Formatting check FAILED. Run 'nix fmt' and commit again." >&2
+  exit 1
+fi
+echo "==> Formatting check passed."

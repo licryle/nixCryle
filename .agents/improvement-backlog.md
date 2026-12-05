@@ -22,4 +22,4 @@ Agreed 2026-12-06. Status as of the last session; update as steps land.
 10. Decide on `initialPassword = "hell0Me"` in `sdCardHardware.nix` (sops/agenix or leave as throwaway).
 11. Make `system.autoUpgrade` a deliberate per-host choice.
 12. Hook hardening for untracked new files (optional; staged-file path works).
-13. Formatter check (`flake.formatter`) as its own commit.
+13. ~~Formatter check~~ — `flake.nix` sets `perSystem.formatter = pkgs.nixfmt`; the pre-commit hook runs `nix fmt -- --check`; the tree is nixfmt-clean. (Committed with this step.)

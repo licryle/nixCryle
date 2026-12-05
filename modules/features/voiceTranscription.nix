@@ -1,5 +1,6 @@
 { ... }: {
-  flake.nixosModules.voiceTranscription = { pkgs, ... }:
+  flake.nixosModules.voiceTranscription =
+    { pkgs, ... }:
     let
       # Keep transcription on the CPU so it works on every host, including
       # machines without a usable GPU or with a hybrid setup.
@@ -128,7 +129,8 @@
           fi
         '';
       };
-    in {
+    in
+    {
       environment.systemPackages = [ voiceTranscribe ];
     };
 }

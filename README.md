@@ -18,7 +18,7 @@ nixCryle/
 ├── flake.lock
 ├── opencode.json           # Registers .agents/skills for OpenCode
 ├── .agents/                # Agent skills + improvement backlog
-├── .githooks/pre-commit    # Runs `nix flake check --impure` before committing
+├── .githooks/pre-commit    # Runs `nix flake check --impure` + `nix fmt --check` before committing
 └── modules/
     ├── 0-hardware/         # appleIntelHardware, impureHardware, metalHardware,
     │                       # nvidiaSuspend, sdCardHardware, wslHardware
@@ -48,7 +48,7 @@ The repo ships a hook that evaluates the flake before each commit. Enable it onc
 git config core.hooksPath .githooks
 ```
 
-It runs `nix flake check --impure --no-write-lock-file`. Note: nix's `git+file` evaluation only sees tracked (or staged) files — `git add` new files before committing them.
+It runs `nix flake check --impure --no-write-lock-file`, then `nix fmt -- --check` over tracked `.nix` files. Note: nix's `git+file` evaluation only sees tracked (or staged) files — `git add` new files before committing them.
 
 ## 🚀 Host Targets & Installation
 

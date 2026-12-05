@@ -11,23 +11,26 @@
   #
   # Guarded so hosts without NVIDIA, or hosts using the newer kernel suspend
   # notifier, are completely unaffected.
-  flake.nixosModules.nvidiaSuspend = { lib, config, ... }:
-    lib.mkIf (
-      config.hardware.nvidia.enabled
-      && config.hardware.nvidia.powerManagement.enable
-      && !config.hardware.nvidia.powerManagement.kernelSuspendNotifier
-    ) {
-      environment.etc."systemd/system-sleep/nvidia".source =
-        "${config.hardware.nvidia.package}/lib/systemd/system-sleep/nvidia";
+  flake.nixosModules.nvidiaSuspend =
+    { lib, config, ... }:
+    lib.mkIf
+      (
+        config.hardware.nvidia.enabled
+        && config.hardware.nvidia.powerManagement.enable
+        && !config.hardware.nvidia.powerManagement.kernelSuspendNotifier
+      )
+      {
+        environment.etc."systemd/system-sleep/nvidia".source =
+          "${config.hardware.nvidia.package}/lib/systemd/system-sleep/nvidia";
 
-      systemd.services.nvidia-suspend = {
-        before = [ "systemd-suspend-then-hibernate.service" ];
-        requiredBy = [ "systemd-suspend-then-hibernate.service" ];
-      };
+        systemd.services.nvidia-suspend = {
+          before = [ "systemd-suspend-then-hibernate.service" ];
+          requiredBy = [ "systemd-suspend-then-hibernate.service" ];
+        };
 
-      systemd.services.nvidia-resume = {
-        after = [ "systemd-suspend-then-hibernate.service" ];
-        requiredBy = [ "systemd-suspend-then-hibernate.service" ];
+        systemd.services.nvidia-resume = {
+          after = [ "systemd-suspend-then-hibernate.service" ];
+          requiredBy = [ "systemd-suspend-then-hibernate.service" ];
+        };
       };
-    };
 }

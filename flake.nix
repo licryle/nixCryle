@@ -53,19 +53,27 @@
     };
   };
 
-  outputs = inputs@{ self, flake-parts, ... }:
+  outputs =
+    inputs@{ self, flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } (
       { withSystem, ... }:
       let
         user = "licryle";
         keyboardLayout = "es";
         nixOsVersion = "26.05";
-        linuxSystems = [ "x86_64-linux" "aarch64-linux" ];
+        linuxSystems = [
+          "x86_64-linux"
+          "aarch64-linux"
+        ];
       in
       {
         systems = linuxSystems;
 
         _module.args = { inherit user nixOsVersion keyboardLayout; };
+
+        perSystem = { pkgs, ... }: {
+          formatter = pkgs.nixfmt;
+        };
 
         imports = [
           (inputs.import-tree ./modules)

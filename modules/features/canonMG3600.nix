@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   flake.nixosModules.canonMG3600 = { pkgs, user, ... }: {
     # SANE is the scanner side of this multifunction printer.
     hardware.sane.enable = true;
@@ -45,29 +45,30 @@
           "--prefix"
           "PATH"
           ":"
-          (pkgs.lib.makeBinPath (with pkgs; [
-            file
-            imagemagick
-            jbig2enc
-            poppler-utils
-            ghostscript
-            xdg-utils
-          ]))
+          (pkgs.lib.makeBinPath (
+            with pkgs;
+            [
+              file
+              imagemagick
+              jbig2enc
+              poppler-utils
+              ghostscript
+              xdg-utils
+            ]
+          ))
         ];
 
         # 4.x is a GTK4 app; the nixpkgs 3.0.x derivation still wraps with GTK3.
         nativeBuildInputs =
-          builtins.filter (p:
-            toString p != toString pkgs.wrapGAppsHook3
-            && ! pkgs.lib.hasInfix "pytest-check-hook" (toString p))
-            old.nativeBuildInputs
+          builtins.filter (
+            p: toString p != toString pkgs.wrapGAppsHook3 && !pkgs.lib.hasInfix "pytest-check-hook" (toString p)
+          ) old.nativeBuildInputs
           ++ [
             pkgs.wrapGAppsHook4
             pkgs.gtk4
           ];
         nativeCheckInputs =
-          builtins.filter (p: ! pkgs.lib.hasInfix "pytest-check-hook" (toString p))
-            old.nativeCheckInputs
+          builtins.filter (p: !pkgs.lib.hasInfix "pytest-check-hook" (toString p)) old.nativeCheckInputs
           ++ [
             pkgs.gtk4
             python3.pkgs.polib

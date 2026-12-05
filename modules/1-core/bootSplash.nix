@@ -8,8 +8,8 @@
 
     # Keep Plymouth off WSL; enable early KMS on real hardware.
     boot.plymouth.nixos-mac-style = {
-      enable = lib.mkIf (!((config.wsl or {}).enable or false)) true;
-      earlyKms = lib.mkIf (!((config.wsl or {}).enable or false)) true;
+      enable = lib.mkIf (!((config.wsl or { }).enable or false)) true;
+      earlyKms = lib.mkIf (!((config.wsl or { }).enable or false)) true;
     };
   };
 }

@@ -1,4 +1,4 @@
-{inputs, keyboardLayout, ...}: {
+{ inputs, keyboardLayout, ... }: {
   flake.nixosModules.china = { pkgs, ... }: {
     nix.settings.substituters = [
       "https://mirror.sjtu.edu.cn/nix-channels/store"
@@ -24,7 +24,7 @@
       type = "fcitx5";
       fcitx5 = {
         waylandFrontend = true;
-        ignoreUserConfig = true;    # Use settings below, ignore user config
+        ignoreUserConfig = true; # Use settings below, ignore user config
         addons = with pkgs; [
           qt6Packages.fcitx5-chinese-addons
         ];
@@ -34,7 +34,7 @@
               Name = "Default";
               "Default Layout" = keyboardLayout;
               DefaultIM = "keyboard-${keyboardLayout}";
-            };  
+            };
             "Groups/0/Items/0".Name = "keyboard-${keyboardLayout}";
             "Groups/0/Items/1".Name = "pinyin";
           };
