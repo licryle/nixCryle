@@ -51,7 +51,6 @@
 
     # Modern way to handle auto-expansion in Initrd
     boot.initrd.availableKernelModules = [ "usb_storage" "uas" "xhci_pci" "ahci" "nvme" "sd_mod" ];
-    boot.initrd.systemd.enable = true;
     boot.initrd.systemd.repart.enable = true;
     fileSystems."/".autoResize = true;
     
