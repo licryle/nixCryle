@@ -31,17 +31,21 @@
 
     services.upower.enable = true;
 
-    # On lid close: suspend first, then hibernate after 1 hour.
-    # Applies when docked / on external power too (logind ignores the lid in
-    # those cases by default).
+    # Lid close: suspend (never hibernate) in every power/dock state.
     services.logind.settings.Login = {
-      HandleLidSwitch = "suspend-then-hibernate";
-      HandleLidSwitchExternalPower = "suspend-then-hibernate";
-      HandleLidSwitchDocked = "suspend-then-hibernate";
+      HandleLidSwitch = "suspend";
+      HandleLidSwitchExternalPower = "suspend";
+      HandleLidSwitchDocked = "suspend";
     };
 
-    # Delay before suspend-then-hibernate turns S3 into S4.
-    systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+    # Idle (battery) uses suspend-then-hibernate: S3 at 5min, then S4 5min
+    # later, i.e. hibernate at 10min total. Keep the delay short.
+    systemd.sleep.settings.Sleep = {
+      HibernateDelaySec = "5min";
+      # Safety net: never hibernate on AC even if suspend-then-hibernate is
+      # triggered manually or by another component.
+      HibernateOnACPower = false;
+    };
 
     boot.kernelParams = [
       "mem_sleep_default=deep"

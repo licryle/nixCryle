@@ -139,6 +139,18 @@
             };
           };
 
+          # NVIDIA ships a system-sleep hook that handles the suspend and
+          # hibernate phases of suspend-then-hibernate. NixOS only wires the
+          # nvidia-suspend/hibernate services to the plain sleep units, so
+          # install the hook and let nvidia-resume restore the VT afterwards.
+          environment.etc."systemd/system-sleep/nvidia".source =
+            "${config.hardware.nvidia.package}/lib/systemd/system-sleep/nvidia";
+
+          systemd.services.nvidia-resume = {
+            after = [ "systemd-suspend-then-hibernate.service" ];
+            requiredBy = [ "systemd-suspend-then-hibernate.service" ];
+          };
+
           environment.systemPackages = [ nvidiaOffload amdOffload pkgs.lenovo-legion ];
         })
 

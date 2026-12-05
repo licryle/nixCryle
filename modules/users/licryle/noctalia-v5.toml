@@ -27,18 +27,19 @@ radius_bottom_right = 0
 show_dots = true
 
 [idle]
-behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+behavior_order = [ "lock", "screen-off", "suspend" ]
 pre_action_fade_seconds = 2.0
 
     [idle.behavior.lock]
     action = "lock"
     enabled = true
-    timeout = 62.0
+    timeout = 60.0
 
-    [idle.behavior.lock-and-suspend]
-    action = "lock_and_suspend"
+    [idle.behavior.suspend]
+    action = "command"
+    command = "sh -c 'for f in /sys/class/power_supply/*/online; do d=$(dirname \"$f\"); [ \"$(cat \"$d/type\" 2>/dev/null)\" = \"Mains\" ] && [ \"$(cat \"$f\" 2>/dev/null)\" = \"1\" ] && exit 0; done; ls /sys/class/power_supply/BAT* >/dev/null 2>&1 || exit 0; exec noctalia msg session lock-and-suspend'"
     enabled = true
-    timeout = 900.0
+    timeout = 300.0
 
     [idle.behavior.screen-off]
     action = "screen_off"
@@ -47,6 +48,9 @@ pre_action_fade_seconds = 2.0
 
 [location]
 address = "Shanghai, China"
+
+[lockscreen]
+lock_before_suspend = true
 
 [lockscreen_widgets]
 enabled = false
@@ -128,6 +132,9 @@ screen_time_enabled = true
 
     [shell.panel]
     launcher_placement = "attached"
+
+    [shell.session.power]
+    suspend = "systemctl suspend-then-hibernate"
 
     [shell.screen_corners]
     enabled = true
