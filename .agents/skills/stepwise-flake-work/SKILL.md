@@ -12,6 +12,8 @@ How to work on this repo (and similar NixOS flake repos) without surprising the 
 - Never commit, push, amend, rebase, or discard anything. The user commits — unless they explicitly approve a commit, which is handled by the `commit-approved-step` skill.
 - Never touch the user's in-progress work. At the start of every turn run `git status --short` and `git log --oneline -3`; the user commits between turns and may have their own staged changes.
 - One logical change per step. If a request covers several concerns, list them as separate steps and agree on the list before starting.
+- **A list of items is a queue, not an approval.** When the user names several backlog items in one message ("do 4, then 13, then 3"), work exactly one step, stop, and wait. Never chain steps on the strength of a batch instruction.
+- **Approval is explicit and per-step.** The user says "approved" / "ship it" / "commit" about the step just reported. Only then commit it (via `commit-approved-step`) and start the next queued step. Silence, a new topic, or a crash/resume is never approval.
 - After each step: test, report, propose a commit message, then stop and wait for the user before the next step.
 
 ## Step loop
