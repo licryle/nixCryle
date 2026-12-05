@@ -4,10 +4,12 @@
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
+      # No nixpkgs input to follow: flake-parts doesn't declare one.
     };
 
     import-tree = {
       url = "github:vic/import-tree";
+      # No nixpkgs input to follow: import-tree doesn't declare one.
     };
 
     home-manager = {
@@ -35,16 +37,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    disko = { 
+    disko = {
       url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixos-modules = {
       url = "github:licryle/nixos-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     wechat-devtools = {
       url = "github:MaikoTan/wechat-devtools";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -56,11 +61,9 @@
         keyboardLayout = "es";
         nixOsVersion = "26.05";
         linuxSystems = [ "x86_64-linux" "aarch64-linux" ];
-        darwinSystems = [ "x86_64-darwin" "aarch64-darwin" ];
-        allSystems = linuxSystems ++ darwinSystems;
       in
       {
-        systems = allSystems;
+        systems = linuxSystems;
 
         _module.args = { inherit user nixOsVersion keyboardLayout; };
 
