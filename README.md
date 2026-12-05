@@ -1,60 +1,62 @@
 # nixCryle
 
-A comprehensive **NixOS** configuration designed by and for Licryle flake based on `flake-parts`, designed for flexible deployment across multiple hardware platforms including bare-metal, WSL, VMs, and Apple Intel machines.
+A modular **NixOS** configuration built with `flake-parts`, designed for flexible deployment across multiple Linux machines: bare-metal, WSL, VMs, and Apple Intel hardware.
 
 ## 📋 Overview
 
-`nixCryle` is a modular NixOS system configuration that provides:
-- **Multi-platform support**: x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
-- **Hardware-specific configurations**: Metal (bare-metal), WSL, SD Card, Apple Intel
-- **Desktop environments**: Wayland (niri compositor) with GTK theming
-- **Container support**: Podman with Docker compatibility
-- **Development tools**: Pre-configured VSCode, Git, and developer utilities
+- **Systems**: x86_64-linux, aarch64-linux (Linux-only for now)
+- **Hosts**: six machines (see below), each a short import list of named modules
+- **Desktop**: Wayland (niri compositor) with the Noctalia shell and greeter
+- **Containers**: Podman with Docker compatibility
+- **Development**: VSCode, Git, direnv, Android tooling, local inference
 
 ## 🏗️ Project Structure
 
 ```
 nixCryle/
-├── flake.nx              # Main flake definition with inputs and outputs
-├── flake.lock            # Lock file for reproducible builds
+├── flake.nix              # Inputs + flake-parts wiring (trivial on purpose)
+├── flake.lock
+├── opencode.json           # Registers .agents/skills for OpenCode
+├── .agents/                # Agent skills + improvement backlog
+├── .githooks/pre-commit    # Runs `nix flake check --impure` before committing
 └── modules/
-    ├── 0-hardware/       # Hardware-specific configurations
-    │   ├── appleIntelHardware.nix   # Apple Intel Mac support
-    │   ├── impureHardware.nix       # Standard hardware config imports
-    │   ├── metalHardware.nix        # Bare-metal and VM configuration
-    │   ├── sdCardHardware.nix       # SD Card/USB boot configuration
-    │   └── wslHardware.nix          # WSL (Windows Subsystem for Linux) support
-    │
-    ├── 1-core/           # Core system configurations
-    │   ├── coreConfig.nix      # Core settings, locales, SSH, sudo
-    │   ├── nix.nix             # Nix configuration and GC settings
-    │   └── podman.nix          # Podman container runtime setup
-    │
-    ├── 2-TUI/            # Terminal User Interface configurations
-    │   └── tuiSystem.nix       # Headless/WSL TUI environment
-    │
-    ├── 3-GUI/            # Desktop/GUI configurations
-    │   ├── desktopConfig.nix   # Full desktop stack (X11, Wayland)
-    │   └── niriDesktop.nix     # Niri compositor + sysc-greet login screen
-    │
-    ├── features/         # Feature modules
-    │   └── devTools.nix      # Developer tools and VSCode extensions
-    │
-    ├── hosts/            # Host machine configurations
-    │   └── tourCryle.nix     # Main host configuration (tourCryle)
-    │
-    └── users/            # User-specific configurations
-        └── licryle.nix       # User "licryle" home-manager config
+    ├── 0-hardware/         # appleIntelHardware, impureHardware, metalHardware,
+    │                       # nvidiaSuspend, sdCardHardware, wslHardware
+    ├── 1-core/             # bootSplash, coreConfig, nix, podman
+    ├── 2-TUI/              # tuiSystem (base system bundle: coreConfig +
+    │                       # devTools + voiceTranscription + user + home-manager)
+    ├── 3-GUI/              # desktopConfig, niri, niriNoctaliaDesktop
+    ├── features/           # canonMG3600, china, devTools, gaming,
+    │                       # localInference, voiceTranscription
+    ├── hosts/              # airCryle, gameCryle, nixCryle, proCryle,
+    │                       # tourCryle, winCryle
+    ├── nix/                # lib.nix — `self.lib.mkNixos` helper
+    └── users/              # licryle.nix + user assets (wallpaper, themes)
 ```
 
-## 🚀 Quick Start
+Modules register themselves by name (`flake.nixosModules.<name>`); hosts reference them by name, so files can be moved freely. `self.lib.mkNixos` (modules/nix/lib.nix) builds each `nixosSystem` with the shared `specialArgs` in one place.
 
-### Prerequisites
+## ⚠️ Impure evaluation
 
-- Nix installed on your system
-- Git (for cloning the repository)
+`modules/0-hardware/impureHardware.nix` imports `/etc/nixos/hardware-configuration.nix` from the host machine, so **every evaluation needs `--impure`** — including the pre-commit hook. Pure evaluation and CI are not possible by design.
 
-### Host Targets & Installation
+## 🪝 Pre-commit hook
+
+The repo ships a hook that evaluates the flake before each commit. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+It runs `nix flake check --impure --no-write-lock-file`. Note: nix's `git+file` evaluation only sees tracked (or staged) files — `git add` new files before committing them.
+
+## 🚀 Host Targets & Installation
+
+All bare-metal hosts use `--impure` (impure hardware config):
+
+```bash
+sudo nixos-rebuild switch --flake .#<host> --impure
+```
 
 #### tourCryle — Portable Linux System (USB / SD Card)
 ```bash
@@ -65,110 +67,77 @@ nix build .#tourCryle
 sudo ./result --build-memory 2048 --pre-format-files /tmp/luks-password.txt /tmp/luks-password.txt
 rm /tmp/luks-password.txt
 ```
-
-Now just burn using the image balenaEtcher on a USB disk and boot in another computer (non Mx Apple sillicon).
+Then burn the image with balenaEtcher and boot from it (non-Apple-silicon machines).
 
 #### winCryle — Windows Subsystem for Linux (WSL)
-
-**Installation in WSL:**
-First download the most recent NixOS WSL system from [github/nix-community](https://github.com/nix-community/NixOS-WSL/releases)
-
-Then in Powershell
+First download the most recent NixOS WSL image from [NixOS-WSL releases](https://github.com/nix-community/NixOS-WSL/releases), then in PowerShell:
 ```Powershell
 wsl --install --from-file nixos.wsl
 ```
-
-Git fetch the flake then:
-```bash
-# Then apply your nixCryle configuration
-sudo nixos-rebuild switch --flake .#winCryle
-```
+Then in WSL: `sudo nixos-rebuild switch --flake .#winCryle`
 
 #### proCryle — Apple Mac Pro 2013
-
-Install nixOs, git fetch the flake, then:
-
-**Installation on Intel Mac:**
 ```bash
-# Build and switch to configuration
 sudo nixos-rebuild switch --flake .#proCryle --impure
 ```
 
 #### airCryle — Apple MacBook Air 2012
-
-**Installation on MacBook Air:**
 ```bash
-# Build and switch to configuration
 sudo nixos-rebuild switch --flake .#airCryle --impure
 ```
 
 #### nixCryle — Generic NixOS System
-
-**Installation on Standard NixOS:**
 ```bash
-# Build and switch to configuration
 sudo nixos-rebuild switch --flake .#nixCryle --impure
+```
+
+#### gameCryle — NVIDIA hybrid gaming host
+```bash
+sudo nixos-rebuild switch --flake .#gameCryle --impure
 ```
 
 ## ⚙️ Configuration Modules
 
-### Hardware Modules (`modules/0-hardware/`)
+### Hardware (`modules/0-hardware/`)
 
-- **metalHardware**: Bare-metal and VM configuration with systemd-boot, NetworkManager, CUPS, Bluetooth
-- **wslHardware**: WSL integration using `nixos-wsl` input
-- **sdCardHardware**: SD Card/USB boot with LUKS encryption and disko partitioning
-- **appleIntelHardware**: Apple Intel Mac support with Broadcom WiFi drivers
+- **impureHardware**: imports the host's `/etc/nixos/hardware-configuration.nix`
+- **metalHardware**: bare-metal/VM base — boot, NetworkManager, printing, sleep policy
+- **wslHardware**: WSL integration via the `nixos-wsl` input
+- **sdCardHardware**: SD/USB boot with LUKS + disko partitioning
+- **appleIntelHardware**: Broadcom WiFi (`wl`) for Apple Intel machines
+- **nvidiaSuspend**: wires NVIDIA sleep services into suspend-then-hibernate
 
-### Core Modules (`modules/1-core/`)
+### Core (`modules/1-core/`)
 
-- **coreConfig**: System-wide settings including:
-  - Auto-upgrades (daily via flake)
-  - French locale for address/time formatting
-  - Fish shell with custom aliases
-  - SSH and sudo configurations
-  - Essential utilities (vim, lf, yazi, btop, etc.)
+- **coreConfig**: locale, timezone, fish aliases, auto-upgrade from `github:licryle/nixCryle`
+- **nix**: GC (weekly), store optimisation, experimental features
+- **podman**: containers with Docker compatibility
+- **bootSplash**: Plymouth boot theme (from `licryle/nixos-modules`)
 
-- **nix**: Nix configuration:
-  - Automatic garbage collection (weekly)
-  - Experimental features enabled
-  - Store optimization
+### Desktop (`modules/3-GUI/`)
 
-- **podman**: Container runtime with Docker compatibility
+- **desktopConfig**: PipeWire, portals, XDG, base desktop apps
+- **niri**: niri compositor wrapper (keybindings, startup)
+- **niriNoctaliaDesktop**: full desktop stack — desktopConfig + devTools + china + niri + Noctalia greeter
 
-### Desktop Modules (`modules/3-GUI/`)
+### Features (`modules/features/`)
 
-- **desktopConfig**: Full desktop environment:
-  - X11 server with PipeWire audio
-  - GTK theming (Adwaita-dark, Papirus icons)
-  - Pre-installed apps (Chrome, VLC, PCManFM)
-  - VMware guest tools
+- **devTools**: VSCode, Git, gh, lazygit, direnv, Android Studio, opencode
+- **gaming**: Steam, controller bridging (ds4 → Xbox), game tools
+- **china**: SJTU mirror, clash-verge proxy, fcitx5 pinyin IME
+- **voiceTranscription**: CPU-only whisper.cpp transcription script
+- **localInference**: LM Studio
+- **canonMG3600**: CUPS printing + SANE scanning for the Canon MG3600
 
-- **niriDesktop**: Wayland compositor setup:
-  - Niri compositor
-  - Noctalia-greet login screen
+### Users (`modules/users/`)
 
-### User Configuration (`modules/users/`)
-
-- **licryle.nix**: Home-manager configuration for user "licryle":
-  - Kitty terminal with custom settings
-  - Wallpaper and profile picture support
-  - Git integration
-
-## 🛠️ Development Tools
-
-The `devTools` module includes:
-- VSCode with Nix extension
-- Git with rebase on pull
-- GitHub CLI (`gh`)
-- Lazygit, direnv
-- Android Studio
-- Essential dev utilities (pv, git-filter-repo)
+- **licryle.nix**: home-manager config for user `licryle` (kitty, wallpaper, Noctalia theme)
 
 ## 🔐 Security Notes
 
-- **LUKS encryption** for USB Card installations
+- **LUKS encryption** for USB/SD card installations
 - **SSH hardening**: ServerAliveInterval, TCPKeepAlive
-- **Sudo visibility**: Password shown as asterisks (`pwfeedback`)
+- **Sudo visibility**: password shown as asterisks (`pwfeedback`)
 - **NetworkManager** for network management
 
 ## 📝 License
