@@ -1,9 +1,8 @@
-{ inputs, self, user, nixOsVersion, keyboardLayout, ... }: {
+{ inputs, self, user, ... }: {
   # sudo nixos-rebuild switch --flake .#gameCryle --impure
   # or better
   # nix flake update && sudo nixos-rebuild switch --flake .#gameCryle --impure
-  flake.nixosConfigurations.gameCryle = inputs.nixpkgs.lib.nixosSystem {
-    modules = [
+  flake.nixosConfigurations.gameCryle = self.lib.mkNixos "x86_64-linux" [
       self.nixosModules.impureHardware
       self.nixosModules.metalHardware
 
@@ -257,10 +256,5 @@
       {
         networking.hostName = "gameCryle";
       }
-    ];
-
-    specialArgs = {
-      inherit inputs self user nixOsVersion keyboardLayout;
-    };
-  };
+  ];
 }
