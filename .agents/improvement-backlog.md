@@ -69,11 +69,9 @@ Acceptance: `nix build .#voice-transcribe`, `.#ds4-xbox-bridge`, `.#scantpaper`,
 
 Acceptance: VMware support is an opt-in feature imported only by VM hosts (or removed); no `vmware-user` startup on bare metal.
 
-### 15. Dead-argument and redundancy cleanup
+### ~~15. Dead-argument and redundancy cleanup~~ — done
 
-`deadnix` reports unused lambda args in `flake.nix`, most hardware/core modules, `tuiSystem`, `desktopConfig`, `niri`, `niriNoctaliaDesktop`, `china`, `gaming`, `localInference`, and `users/licryle`. Also remove the empty `users.users.${user}.packages = [ ];`, redundant `hardware.graphics.enable` in proCryle/tourCryle (already in appleIntelHardware), and duplicate `allowUnfree` where a global setting exists.
-
-Acceptance: `nix run nixpkgs#deadnix -- -f $(git ls-files '*.nix')` exits 0; no behavior change. Do not add this to the pre-commit hook (hook hardening was purged).
+Removed all dead lambda patterns (deadnix exits 0), the empty `packages = [ ]`, and the duplicate `allowUnfree` in appleIntelHardware (nix.nix sets it globally). The redundant `hardware.graphics.enable` in proCryle/tourCryle was kept (user decision). Not wired into the hook.
 
 ### 16. Refresh stale comments and README details
 

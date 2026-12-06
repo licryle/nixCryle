@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ ... }: {
   flake.nixosModules.userLicryle =
     {
       inputs,
@@ -16,8 +16,6 @@
           "networkmanager"
           "wheel"
         ];
-        packages = with pkgs; [
-        ];
       };
 
       imports = [
@@ -31,7 +29,7 @@
         volume = 3; # modest db boost
       };
 
-      home-manager.users.${user} = { pkgs, ... }: {
+      home-manager.users.${user} = { ... }: {
         imports = [ inputs.noctalia.homeModules.default ];
         programs.noctalia = {
           enable = true;

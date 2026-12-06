@@ -1,4 +1,4 @@
-{ inputs, keyboardLayout, ... }: {
+{ keyboardLayout, ... }: {
   flake.nixosModules.china = { pkgs, ... }: {
     nix.settings.substituters = [
       "https://mirror.sjtu.edu.cn/nix-channels/store"

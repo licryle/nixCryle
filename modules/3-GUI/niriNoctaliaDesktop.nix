@@ -9,8 +9,6 @@
   # Full desktop stack: desktopConfig → systemConfig → coreConfig
   flake.nixosModules.niriNoctaliaDesktop =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:

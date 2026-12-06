@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
   # WSL stack: coreConfig only (no boot, no GUI, no Wayland IME)
-  flake.nixosModules.tuiSystem = { config, lib, ... }: {
+  flake.nixosModules.tuiSystem = { ... }: {
     imports = [
       self.nixosModules.bootSplash
       self.nixosModules.nix

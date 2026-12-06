@@ -1,5 +1,5 @@
-{ inputs, ... }: {
-  flake.nixosModules.podman = { pkgs, ... }: {
+{ ... }: {
+  flake.nixosModules.podman = { ... }: {
     virtualisation = {
       containers.enable = true;
       podman = {

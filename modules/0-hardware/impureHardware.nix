@@ -1,5 +1,5 @@
-{ self, inputs, ... }: {
-  flake.nixosModules.impureHardware = { config, lib, ... }: {
+{ ... }: {
+  flake.nixosModules.impureHardware = { ... }: {
     imports = [
       /etc/nixos/hardware-configuration.nix
     ];

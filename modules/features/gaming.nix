@@ -1,4 +1,4 @@
-{ pkgs, user, ... }: {
+{ ... }: {
   flake.nixosModules.gaming =
     { pkgs, user, ... }:
     let

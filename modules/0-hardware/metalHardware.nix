@@ -1,9 +1,8 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   # Non-GUI system config. Extends coreConfig with boot, networking, hardware services.
   # Safe for bare-metal and VMs. NOT for WSL.
   flake.nixosModules.metalHardware =
     {
-      pkgs,
       lib,
       config,
       ...

@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ ... }: {
   flake.nixosModules.appleIntelHardware = { pkgs, lib, ... }: {
     nixpkgs.config = {
       allowUnfree = true;

@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ ... }: {
   # NixOS wires the NVIDIA userspace sleep services (nvidia-suspend /
   # nvidia-resume) only to systemd-suspend.service and
   # systemd-hibernate.service.  suspend-then-hibernate is a separate unit, so
