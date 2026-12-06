@@ -8,7 +8,7 @@ Agreed 2026-12-06. Status as of the last session; update as steps land.
 
 ## In progress
 
-3. Fix the `noctalia-save-settings` alias (`modules/1-core/coreConfig.nix`). Findings so far: `nix run .#noctalia` references an app that does not exist in this flake, and the `noctalia` binary has no `ipc` subcommand (it has `msg`). Decide the correct invocation, then make the output path cwd-independent.
+3. ~~Fix the `noctalia-save-settings` alias~~ — dropped. The command never worked (`.#noctalia` app doesn't exist, no `ipc` subcommand) and nothing consumed its output; the declarative source of truth is `modules/users/licryle/noctalia-v5.toml`. (Committed with this step.)
 
 ## Pending
 

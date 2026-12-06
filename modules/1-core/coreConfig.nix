@@ -40,7 +40,6 @@
         enable = true;
 
         shellAliases = {
-          noctalia-save-settings = "nix run .\\#noctalia ipc call state all > ./modules/features/noctalia.json";
           please = "sudo $(fc -ln -1)";
         };
       };
