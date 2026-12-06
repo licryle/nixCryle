@@ -2,7 +2,7 @@
   # sudo nixos-rebuild switch --flake .#proCryle --impure
   # or better
   # nix flake update && sudo nixos-rebuild switch --flake .#proCryle --impure
-  flake.nixosConfigurations.proCryle = self.lib.mkNixos "x86_64-linux" [
+  flake.nixosConfigurations.proCryle = self.lib.mkNixos "x86_64-linux" "proCryle" [
     self.nixosModules.impureHardware
     self.nixosModules.metalHardware
     self.nixosModules.appleIntelHardware
@@ -13,8 +13,5 @@
     self.nixosModules.tuiSystem
 
     self.nixosModules.niriNoctaliaDesktop
-    {
-      networking.hostName = "proCryle";
-    }
   ];
 }

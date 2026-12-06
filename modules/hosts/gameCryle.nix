@@ -8,7 +8,7 @@
   # sudo nixos-rebuild switch --flake .#gameCryle --impure
   # or better
   # nix flake update && sudo nixos-rebuild switch --flake .#gameCryle --impure
-  flake.nixosConfigurations.gameCryle = self.lib.mkNixos "x86_64-linux" [
+  flake.nixosConfigurations.gameCryle = self.lib.mkNixos "x86_64-linux" "gameCryle" [
     self.nixosModules.impureHardware
     self.nixosModules.metalHardware
 
@@ -446,8 +446,5 @@
     self.nixosModules.localInference
 
     self.nixosModules.niriNoctaliaDesktop
-    {
-      networking.hostName = "gameCryle";
-    }
   ];
 }

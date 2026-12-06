@@ -1,6 +1,6 @@
 # Constants aspect: the one place that knows how to build a NixOS system for
-# this flake. Hosts call `self.lib.mkNixos system [ modules... ]` instead of
-# repeating the specialArgs block in every host file.
+# this flake. Hosts call `self.lib.mkNixos system hostName [ modules... ]`
+# instead of repeating the specialArgs block in every host file.
 {
   inputs,
   self,
@@ -11,7 +11,7 @@
 }:
 {
   flake.lib.mkNixos =
-    system: modules:
+    system: hostName: modules:
     inputs.nixpkgs.lib.nixosSystem {
       inherit system;
 
@@ -25,6 +25,8 @@
           ;
       };
 
-      modules = modules;
+      modules = modules ++ [
+        { networking.hostName = hostName; }
+      ];
     };
 }
