@@ -36,6 +36,8 @@ nixCryle/
 
 Modules register themselves by name (`flake.nixosModules.<name>`); hosts reference them by name, so files can be moved freely. `self.lib.mkNixos` (modules/nix/lib.nix) builds each `nixosSystem` with the shared `specialArgs` in one place.
 
+The numbered directories (`0-hardware/` … `3-GUI/`) are an intentional reading aid showing the layering — hardware, core, base, GUI — **not a dependency graph**. They exist so a human browsing the tree can figure out what to import; hosts import the modules they need explicitly, and nothing enforces the numbering.
+
 ## ⚠️ Impure evaluation
 
 `modules/0-hardware/impureHardware.nix` imports `/etc/nixos/hardware-configuration.nix` from the host machine, so **every evaluation needs `--impure`** — including the pre-commit hook. Pure evaluation and CI are not possible by design.
@@ -118,7 +120,7 @@ sudo nixos-rebuild switch --flake .#gameCryle --impure
 
 - **desktopConfig**: PipeWire, portals, XDG, base desktop apps
 - **niri**: niri compositor wrapper (keybindings, startup)
-- **niriNoctaliaDesktop**: full desktop stack — desktopConfig + devTools + china + niri + Noctalia greeter
+- **niriNoctaliaDesktop**: full desktop stack — imports tuiSystem (the base profile) + desktopConfig + china + niri + Noctalia greeter
 
 ### Features (`modules/features/`)
 
