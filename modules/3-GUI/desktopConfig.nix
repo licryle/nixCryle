@@ -9,8 +9,6 @@
       ...
     }:
     {
-      virtualisation.vmware.guest.enable = true;
-
       services.xserver.enable = true;
       services.xserver.xkb = {
         layout = keyboardLayout;
@@ -47,8 +45,6 @@
         # Useful apps
         google-chrome
         vlc
-        # VMware
-        pkgs.open-vm-tools
         # Wayland clipboard
         wl-clipboard
         wl-clip-persist

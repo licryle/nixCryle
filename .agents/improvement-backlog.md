@@ -17,7 +17,7 @@ Accepted by design: `modules/0-hardware/impureHardware.nix` requires `--impure` 
 
 `modules/3-GUI/niri.nix` assumes more than the compositor: fcitx5 toggle (provided by `china`), Noctalia launcher/OSD/lock (provided by `niriNoctaliaDesktop`), kitty terminal (provided by `userLicryle`), polkit-gnome agent (provided by `desktopConfig`), `vmware-user` (provided by `desktopConfig`), and Apple `smc::kbd_backlight`. On gameCryle the Apple backlight device is wrong; on non-Noctalia/non-fcitx5 compositions the binds are dead.
 
-Acceptance: niri takes these as options/factory parameters (terminal, IME toggle command, keyboard-backlight device, start-noctalia/start-vmware flags) or derives them from config; no hardcoded `fcitx5-remote` or `smc::kbd_backlight`.
+Acceptance: niri takes these as options/factory parameters (terminal, IME toggle command, keyboard-backlight device, start-noctalia/start-vmware flags) or derives them from config; no hardcoded `fcitx5-remote` or `smc::kbd_backlight`. `vmwareGuest` must wire the `vmware-user` session spawn through the new mechanism (deferred from item 14).
 
 Files: `modules/3-GUI/niri.nix`, `modules/3-GUI/niriNoctaliaDesktop.nix`, `modules/features/china.nix`, `modules/users/licryle.nix`.
 
@@ -63,11 +63,9 @@ Inline derivations: `voiceTranscribe`, `ds4XboxBridge`, `scantpaper`, `nvidiaOff
 
 Acceptance: `nix build .#voice-transcribe`, `.#ds4-xbox-bridge`, `.#scantpaper`, `.#git-investigate` work; modules consume `self.packages.${system}.<name>`; build definitions no longer live inside NixOS modules.
 
-### 14. Remove VMware guest leftovers
+### ~~14. Remove VMware guest leftovers~~ — done
 
-`desktopConfig` enables `virtualisation.vmware.guest.enable` and installs `open-vm-tools` on every GUI host; `niri` spawns `vmware-user` unconditionally. None of the current hosts is obviously a VMware guest.
-
-Acceptance: VMware support is an opt-in feature imported only by VM hosts (or removed); no `vmware-user` startup on bare metal.
+VMware guest support moved to the opt-in `vmwareGuest` feature module (no current host imports it); the unconditional `vmware-user` startup spawn was removed from niri. The session spawn is NOT yet restored for guests — deferred to item 6 by user decision (niri spawns become options there; `vmwareGuest` must set the vmware-user one).
 
 ### ~~15. Dead-argument and redundancy cleanup~~ — done
 

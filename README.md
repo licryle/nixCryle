@@ -27,7 +27,7 @@ nixCryle/
     │                       # devTools + voiceTranscription + user + home-manager)
     ├── 3-GUI/              # desktopConfig, niri, niriNoctaliaDesktop
     ├── features/           # canonMG3600, china, devTools, gaming,
-    │                       # localInference, voiceTranscription
+    │                       # localInference, voiceTranscription, vmwareGuest
     ├── hosts/              # airCryle, gameCryle, nixCryle, proCryle,
     │                       # tourCryle, winCryle
     ├── nix/                # lib.nix — `self.lib.mkNixos` helper
