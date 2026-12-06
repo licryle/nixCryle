@@ -63,6 +63,8 @@ Inline derivations: `voiceTranscribe`, `ds4XboxBridge`, `scantpaper`, `nvidiaOff
 
 Acceptance: `nix build .#voice-transcribe`, `.#ds4-xbox-bridge`, `.#scantpaper`, `.#git-investigate` work; modules consume `self.packages.${system}.<name>`; build definitions no longer live inside NixOS modules.
 
+Progress: `git-investigate` done — lives in `../nixos-modules` (`modules/git-investigate.nix`, commit 259afca, pushed); nixCryle lock bumped to that rev and `devTools.nix` consumes `inputs.nixos-modules.packages.${system}.git-investigate`. Remaining inline derivations (voiceTranscribe, ds4XboxBridge, scantpaper, nvidiaOffload, amdOffload, clearAmdGpioWake) still pending.
+
 ### ~~14. Remove VMware guest leftovers~~ — done
 
 VMware guest support moved to the opt-in `vmwareGuest` feature module (no current host imports it); the unconditional `vmware-user` startup spawn was removed from niri. The session spawn is NOT yet restored for guests — deferred to item 6 by user decision (niri spawns become options there; `vmwareGuest` must set the vmware-user one).
