@@ -152,11 +152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796539677,
-        "narHash": "sha256-LJoHwCGZE9qchhOqnDuyepdD59RkzSkJaBgiD3kBoz8=",
+        "lastModified": 1797165017,
+        "narHash": "sha256-qCuwY16cEDhPsiNisHq/Q9atbUbuwG9usqaU2iWZTNs=",
         "owner": "licryle",
         "repo": "nixos-modules",
-        "rev": "259afca0a1e3095dcc5fe3d38d936a46b2987cc0",
+        "rev": "688ce941ac7ef5448050253aac76733499aef2d3",
         "type": "github"
       },
       "original": {
