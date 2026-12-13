@@ -128,7 +128,7 @@ sudo nixos-rebuild switch --flake .#gameCryle --impure
 - **gaming**: Steam, controller bridging (ds4 → Xbox), game tools
 - **china**: SJTU mirror, clash-verge proxy, fcitx5 pinyin IME
 - **voiceTranscription**: CPU-only whisper.cpp transcription script
-- **localInference**: LM Studio, Strata (terminal-app)
+- **localInference**: LM Studio, Strata (terminal-app, with `strata-serve-qwen` / `strata-stop` helpers)
 - **canonMG3600**: CUPS printing + SANE scanning for the Canon MG3600
 
 ### Users (`modules/users/`)
