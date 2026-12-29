@@ -27,6 +27,11 @@
         package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
       };
 
+      programs.kdeconnect = {
+        enable = true;
+        openFirewall = true;
+      };
+
       services.displayManager.noctalia-greeter = {
         enable = true;
         passwordless-sync-users = [ user ];
