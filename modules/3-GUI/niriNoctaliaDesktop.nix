@@ -20,6 +20,7 @@
         self.nixosModules.niri
         inputs.noctalia-greeter.nixosModules.default
         inputs.noctalia.nixosModules.default
+        inputs.artcraft.nixosModules.default
       ];
 
       programs.noctalia = {
@@ -30,6 +31,11 @@
       programs.kdeconnect = {
         enable = true;
         openFirewall = true;
+      };
+
+      programs.artcraft = {
+        enable = true;
+        # Default all : apps = [ "photocraft" "vectorcraft" "pdfcraft" "craft-anything" "soundcraft" "videocraft" "deckcraft" "gridcraft" "];
       };
 
       services.displayManager.noctalia-greeter = {

@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "artcraft": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798538790,
+        "narHash": "sha256-7iTCvxrQ/WPKMmQH7OU3cJFBVJerXV4e5oCk74xOazQ=",
+        "owner": "devitek",
+        "repo": "artcraft-nixos",
+        "rev": "962e58b8b79d578733c602405d4dd9bc68a91c1e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "devitek",
+        "repo": "artcraft-nixos",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -306,6 +326,7 @@
     },
     "root": {
       "inputs": {
+        "artcraft": "artcraft",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

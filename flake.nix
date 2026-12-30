@@ -51,6 +51,11 @@
       url = "github:MaikoTan/wechat-devtools";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    artcraft = {
+      url = "github:devitek/artcraft-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
