@@ -1,22 +1,12 @@
 { keyboardLayout, ... }: {
-  flake.nixosModules.china = { pkgs, ... }: {
+  flake.nixosModules.china = { self, pkgs, ... }: {
+    imports = [
+      self.nixosModules.flclash
+    ];
     nix.settings.substituters = [
       "https://mirror.sjtu.edu.cn/nix-channels/store"
       "https://cache.nixos.org" # Official cache for fallback
     ];
-
-    programs.clash-verge = {
-      enable = true;
-      tunMode = true;
-      serviceMode = true;
-    };
-
-    ## ClashVerge https://github.com/NixOS/nixpkgs/issues/477636
-    networking.firewall = {
-      trustedInterfaces = [ "utun" ];
-      extraReversePathFilterRules = ''iifname { "utun" } accept comment "trusted interface"'';
-    };
-    networking.nftables.enable = true;
 
     i18n.inputMethod = {
       # Available since NixOS 24.11

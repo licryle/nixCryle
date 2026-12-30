@@ -12,6 +12,7 @@
         shell = pkgs.fish;
         isNormalUser = true;
         description = user;
+        uid = 1000;
         extraGroups = [
           "networkmanager"
           "wheel"
