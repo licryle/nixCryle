@@ -155,7 +155,7 @@
         environment.systemPackages = [
           nvidiaOffload
           amdOffload
-          pkgs.lenovo-legion
+          #pkgs.lenovo-legion
         ];
       }
     )
@@ -442,6 +442,7 @@
           }
         ];
       };
+      services.usbmuxd.enable = true;
     }
     self.nixosModules.localInference
 
